@@ -36,7 +36,7 @@ export default function About() {
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-gold px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-gold-light">
               Book a Call
             </a>
-            <a href="/resume.pdf" download="Vivek_Singh_Full_Stack_Developer_UAE_2026.pdf" className="rounded-xl border border-white/10 px-6 py-3 text-sm text-white/70 transition-colors hover:border-gold/40 hover:text-white">
+            <a href="/Vivek_Singh_Resume_2027.pdf" download="Vivek_Singh_Resume_2027.pdf" className="rounded-xl border border-white/10 px-6 py-3 text-sm text-white/70 transition-colors hover:border-gold/40 hover:text-white">
               Download Resume
             </a>
           </motion.div>
