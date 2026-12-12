@@ -100,8 +100,8 @@ export default function Navbar({ navLinks }: NavbarProps) {
             className="flex items-center gap-4"
           >
             <a
-              href="/resume.pdf"
-              download="Vivek_Singh_Full_Stack_Developer_UAE_2026.pdf"
+              href="/Vivek_Singh_Resume_2027.pdf"
+              download="Vivek_Singh_Resume_2027.pdf"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase rounded-full bg-gold text-black hover:bg-gold-light transition-all hover:shadow-[0_0_20px_rgba(212,168,83,0.25)]"
             >
               <Download className="w-3.5 h-3.5" />
@@ -193,8 +193,8 @@ export default function Navbar({ navLinks }: NavbarProps) {
                     Book a Call
                   </a>
                   <a
-                    href="/resume.pdf"
-                    download="Vivek_Singh_Full_Stack_Developer_UAE_2026.pdf"
+                    href="/Vivek_Singh_Resume_2027.pdf"
+                    download="Vivek_Singh_Resume_2027.pdf"
                     onClick={() => setOpen(false)}
                     className="inline-flex items-center gap-2 rounded-xl border border-gold/30 px-5 py-3 text-sm text-gold transition-colors hover:bg-gold/10"
                   >
