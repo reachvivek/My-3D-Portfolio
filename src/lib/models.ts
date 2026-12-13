@@ -83,6 +83,29 @@ export const SocialLink =
   mongoose.models.SocialLink ||
   mongoose.model("SocialLink", socialLinkSchema);
 
+// ── Pricing ──
+const pricingPackageSchema = new Schema({
+  collectionId: String,
+  collectionLabel: String,
+  collectionShort: String,
+  collectionFooter: String,
+  collectionOrder: { type: Number, default: 0 },
+  active: { type: Boolean, default: true },
+  packages: [
+    {
+      name: String,
+      persona: String,
+      price: String,
+      note: String,
+      recommended: { type: Boolean, default: false },
+      includes: [String],
+    },
+  ],
+});
+export const PricingPackage =
+  mongoose.models.PricingPackage ||
+  mongoose.model("PricingPackage", pricingPackageSchema);
+
 // ── Experience ──
 const experienceSchema = new Schema({
   title: String,
