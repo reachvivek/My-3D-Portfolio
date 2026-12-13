@@ -147,10 +147,12 @@ export const metadata: Metadata = {
   category: "technology",
   icons: {
     icon: [
-      { url: "/photo.jpeg", type: "image/jpeg" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
-    shortcut: "/photo.jpeg",
-    apple: "/photo.jpeg",
+    shortcut: "/favicon.ico",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
   verification: {
     // Add Google Search Console verification when available
