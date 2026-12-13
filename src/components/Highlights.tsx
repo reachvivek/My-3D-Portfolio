@@ -6,12 +6,8 @@ import { gsap } from "gsap";
 
 const linkedInPosts = [
   {
-    src: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7437496509077766144?collapsed=1",
-    label: "Birthday in Dubai",
-  },
-  {
     src: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7426638140943089665?collapsed=1",
-    label: "Burj2Burj Half Marathon",
+    label: "Burj to Burj Half Marathon",
   },
   {
     src: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7398418207193112576?collapsed=1",
