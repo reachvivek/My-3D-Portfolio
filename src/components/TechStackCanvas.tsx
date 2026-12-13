@@ -99,13 +99,26 @@ function TechModel({ model }: { model: TechIcon }) {
 }
 
 /** One tech card's 3D view. Loaded on demand so three.js stays out of the initial bundle. */
-export default function TechStackCanvas({ model, active }: { model: TechIcon; active: boolean }) {
+export default function TechStackCanvas({
+  model,
+  active,
+  onContextLost,
+}: {
+  model: TechIcon;
+  active: boolean;
+  /** Called with true when the browser drops this card's WebGL context, false when it comes back. */
+  onContextLost?: (lost: boolean) => void;
+}) {
   return (
     <Canvas
       camera={{ position: [0, 0, 7], fov: 40 }}
       gl={{ antialias: true, alpha: true }}
       dpr={[1, 1.5]}
       frameloop={active ? "always" : "never"}
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener("webglcontextlost", () => onContextLost?.(true));
+        gl.domElement.addEventListener("webglcontextrestored", () => onContextLost?.(false));
+      }}
     >
       <ambientLight intensity={0.4} color="#d4a853" />
       <directionalLight position={[5, 5, 5]} intensity={0.8} />

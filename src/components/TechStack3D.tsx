@@ -53,11 +53,30 @@ function useNearViewport(ref: RefObject<HTMLElement | null>) {
 function TechCard({ model }: { model: TechIcon }) {
   const canvasBoxRef = useRef<HTMLDivElement>(null);
   const { mounted, visible } = useNearViewport(canvasBoxRef);
+  // Browsers cap live WebGL contexts, and third-party embeds further down the page
+  // (LinkedIn) open many. If this card's context was dropped, give it a fresh canvas
+  // when it is back on screen, at most once a second.
+  const [contextLost, setContextLost] = useState(false);
+  const [generation, setGeneration] = useState(0);
+  const lastRemount = useRef(0);
+
+  useEffect(() => {
+    if (!visible || !contextLost) return;
+    const wait = Math.max(0, 1000 - (Date.now() - lastRemount.current));
+    const timer = setTimeout(() => {
+      lastRemount.current = Date.now();
+      setContextLost(false);
+      setGeneration((g) => g + 1);
+    }, wait);
+    return () => clearTimeout(timer);
+  }, [visible, contextLost]);
 
   return (
     <div className="tech-stack-card glass rounded-xl overflow-hidden group hover:border-gold/15 transition-all">
       <div ref={canvasBoxRef} className="h-36 sm:h-40 relative">
-        {mounted && <TechStackCanvas model={model} active={visible} />}
+        {mounted && (
+          <TechStackCanvas key={generation} model={model} active={visible} onContextLost={setContextLost} />
+        )}
       </div>
       <div className="px-4 py-3 text-center">
         <p className="text-sm font-medium text-white/60 group-hover:text-white transition-colors">
