@@ -125,7 +125,7 @@ export default function CaseStudies({ projects }: CaseStudiesProps) {
       <div className="absolute top-8 right-6 sm:right-10 z-10">
         <span
           ref={counterRef}
-          className="text-sm tracking-[0.15em] text-white/30 font-medium tabular-nums"
+          className="text-sm tracking-[0.15em] text-white/50 font-medium tabular-nums"
         >
           1 / {caseStudies.length}
         </span>
@@ -177,7 +177,7 @@ export default function CaseStudies({ projects }: CaseStudiesProps) {
               {/* Content */}
               <div className="case-content order-1 lg:order-2">
                 {project.category && (
-                  <span className="text-[10px] tracking-[0.2em] uppercase text-gold/60 font-medium">
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-gold/80 font-medium">
                     {project.category}
                   </span>
                 )}
@@ -193,7 +193,7 @@ export default function CaseStudies({ projects }: CaseStudiesProps) {
                     {project.impact.slice(0, 3).map((item, idx) => (
                       <li
                         key={idx}
-                        className="flex items-start gap-3 text-sm text-white/40"
+                        className="flex items-start gap-3 text-sm text-white/55"
                       >
                         <span className="text-gold mt-0.5 text-xs">&#9670;</span>
                         <span>{item}</span>
@@ -224,7 +224,7 @@ export default function CaseStudies({ projects }: CaseStudiesProps) {
 
                 {/* Role + Duration */}
                 {(project.role || project.duration) && (
-                  <div className="flex items-center gap-4 mt-6 text-[11px] text-white/20 tracking-wide">
+                  <div className="flex items-center gap-4 mt-6 text-[11px] text-white/50 tracking-wide">
                     {project.role && <span>{project.role}</span>}
                     {project.role && project.duration && (
                       <span className="text-white/10">|</span>

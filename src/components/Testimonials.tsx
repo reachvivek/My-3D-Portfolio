@@ -232,7 +232,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                     </div>
                     <div>
                       <div className="text-sm font-medium">{t.name}</div>
-                      <div className="text-xs text-white/30">{t.role}</div>
+                      <div className="text-xs text-white/50">{t.role}</div>
                     </div>
                   </div>
                 </div>
@@ -243,7 +243,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
       </div>
 
       {/* Dot indicators */}
-      <div ref={dotsRef} className="flex justify-center gap-2 mt-8">
+      <div ref={dotsRef} className="flex justify-center gap-4 mt-8">
         {testimonials.map((t, i) => (
           <button
             key={t.name}

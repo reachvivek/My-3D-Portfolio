@@ -131,7 +131,7 @@ export default function GitHub() {
             className="glass rounded-xl p-8 text-center max-w-md mx-auto"
           >
             <Github className="w-10 h-10 text-white/20 mx-auto mb-4" />
-            <p className="text-white/40 text-sm">
+            <p className="text-white/55 text-sm">
               Unable to load GitHub data right now. Visit my profile directly.
             </p>
             <a

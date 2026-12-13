@@ -478,7 +478,7 @@ export default function HeroShowcase({ hero, projects, experiences, stats = [] }
 
             {/* scroll hint */}
             {layout.showHint && (
-            <motion.div className="pointer-events-none absolute bottom-6 left-0 right-0 z-40 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/35" style={{ opacity: mv.hint }}>
+            <motion.div className="pointer-events-none absolute bottom-6 left-0 right-0 z-40 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/50" style={{ opacity: mv.hint }}>
               Scroll to explore
               <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }} className="block h-6 w-px bg-gradient-to-b from-gold/70 to-transparent" />
             </motion.div>
@@ -609,7 +609,7 @@ function Dossier({
           {/* 00 · the subject summary: track record and in what capacity each logo was earned */}
           <section ref={(el) => { anchors.current.overview = el; }} style={{ marginBottom: 88 }}>
             <div style={{ fontSize: 17, letterSpacing: "0.3em", color: GOLD, fontFamily: "var(--font-mono), monospace" }}>00 · SUBJECT SUMMARY</div>
-            <h3 style={{ fontSize: 58, fontWeight: 600, letterSpacing: "-0.02em", color: INK, margin: "8px 0 0", lineHeight: 1.05 }}>Experience &amp; industry exposure</h3>
+            <h2 style={{ fontSize: 58, fontWeight: 600, letterSpacing: "-0.02em", color: INK, margin: "8px 0 0", lineHeight: 1.05 }}>Experience &amp; industry exposure</h2>
             {stats.length > 0 && (
               <div className="grid" style={{ gridTemplateColumns: `repeat(${stats.length}, 1fr)`, gap: 32, marginTop: 34, paddingTop: 30, borderTop: `1px solid ${LINE}` }}>
                 {stats.map((st) => (
@@ -646,7 +646,7 @@ function Dossier({
               <div className="flex items-end justify-between" style={{ marginBottom: 34, gap: 40 }}>
                 <div>
                   <div style={{ fontSize: 17, letterSpacing: "0.3em", color: GOLD, fontFamily: "var(--font-mono), monospace" }}>0{si + 1}</div>
-                  <h3 style={{ fontSize: 58, fontWeight: 600, letterSpacing: "-0.02em", color: INK, margin: "8px 0 6px", lineHeight: 1.05 }}>{s.label}</h3>
+                  <h2 style={{ fontSize: 58, fontWeight: 600, letterSpacing: "-0.02em", color: INK, margin: "8px 0 6px", lineHeight: 1.05 }}>{s.label}</h2>
                   <p style={{ fontSize: 22, color: MUTED, margin: 0 }}>{s.line}</p>
                   {s.relation && <p style={{ fontSize: 16, color: FAINT, margin: "10px 0 0", fontFamily: "var(--font-mono), monospace" }}>{s.relation}</p>}
                 </div>
@@ -660,7 +660,7 @@ function Dossier({
 
           <section ref={(el) => { anchors.current.history = el; }} style={{ marginBottom: 80 }}>
             <div style={{ fontSize: 17, letterSpacing: "0.3em", color: GOLD, fontFamily: "var(--font-mono), monospace" }}>0{sectors.length + 1}</div>
-            <h3 style={{ fontSize: 58, fontWeight: 600, letterSpacing: "-0.02em", color: INK, margin: "8px 0 34px" }}>Work history</h3>
+            <h2 style={{ fontSize: 58, fontWeight: 600, letterSpacing: "-0.02em", color: INK, margin: "8px 0 34px" }}>Work history</h2>
             {experiences.map((e) => (
               <div key={`${e.company}-${e.date}`} className="grid" style={{ gridTemplateColumns: "250px 1fr", gap: 40, padding: "26px 0", borderTop: `1px solid ${LINE}` }}>
                 <div style={{ fontSize: 18, color: GOLD, fontFamily: "var(--font-mono), monospace", paddingTop: 4 }}>{e.date}</div>
@@ -704,7 +704,7 @@ function DossierRow({ item }: { item: ShowItem }) {
         ) : (
           item.tag && <span style={{ alignSelf: "flex-start", fontSize: 14, letterSpacing: "0.16em", textTransform: "uppercase", color: GOLD, border: "1px solid rgba(212,168,83,0.35)", borderRadius: 999, padding: "6px 14px" }}>{item.tag}</span>
         )}
-        <h4 style={{ fontSize: 36, fontWeight: 600, color: INK, margin: "14px 0 8px", letterSpacing: "-0.01em" }}>{item.title}</h4>
+        <h3 style={{ fontSize: 36, fontWeight: 600, color: INK, margin: "14px 0 8px", letterSpacing: "-0.01em" }}>{item.title}</h3>
         <p style={{ fontSize: 20, color: MUTED, margin: 0, ...clampLines(2) }}>{item.desc}</p>
         {item.role && (
           <p style={{ fontSize: 16, color: "rgba(255,255,255,0.62)", margin: "12px 0 0", ...clampLines(1) }}>
@@ -865,7 +865,7 @@ function Store({
       <div className="absolute left-0 right-0 top-0 z-20" style={{ height: PHONE_HEADER, background: "rgba(10,9,9,0.96)", borderBottom: `1px solid ${LINE}`, padding: "54px 18px 0" }}>
         <div className="flex items-center justify-between">
           <div>
-            <div style={{ fontSize: 30, fontWeight: 700, color: INK, letterSpacing: "-0.02em", lineHeight: 1.1 }}>Vivek Store</div>
+            <h2 style={{ fontSize: 30, fontWeight: 700, color: INK, letterSpacing: "-0.02em", lineHeight: 1.1, margin: 0 }}>Vivek Store</h2>
             <div style={{ fontSize: 13, color: FAINT, marginTop: 2 }}>{count} apps by Vivek</div>
           </div>
           <span className="flex items-center justify-center" style={{ width: 40, height: 40, borderRadius: 99, background: "linear-gradient(140deg,#d4a853,#8a6a2c)", color: "#000", fontWeight: 700, fontSize: 14 }}>

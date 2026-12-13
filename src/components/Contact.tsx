@@ -11,7 +11,7 @@ interface ContactProps {
 
 export default function Contact({ socialLinks }: ContactProps) {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const linkedIn = socialLinks.find((l) => l.name === "LinkedIn");
 
@@ -29,10 +29,10 @@ export default function Contact({ socialLinks }: ContactProps) {
         setForm({ name: "", email: "", message: "" });
         setTimeout(() => setStatus("idle"), 3000);
       } else {
-        setStatus("idle");
+        setStatus("error");
       }
     } catch {
-      setStatus("idle");
+      setStatus("error");
     }
   };
 
@@ -101,8 +101,9 @@ export default function Contact({ socialLinks }: ContactProps) {
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs text-white/30 mb-1.5 uppercase tracking-wider">Name</label>
+              <label htmlFor="contact-name" className="block text-xs text-white/50 mb-1.5 uppercase tracking-wider">Name</label>
               <input
+                id="contact-name"
                 type="text"
                 required
                 value={form.name}
@@ -112,8 +113,9 @@ export default function Contact({ socialLinks }: ContactProps) {
               />
             </div>
             <div>
-              <label className="block text-xs text-white/30 mb-1.5 uppercase tracking-wider">Email</label>
+              <label htmlFor="contact-email" className="block text-xs text-white/50 mb-1.5 uppercase tracking-wider">Email</label>
               <input
+                id="contact-email"
                 type="email"
                 required
                 value={form.email}
@@ -124,8 +126,9 @@ export default function Contact({ socialLinks }: ContactProps) {
             </div>
           </div>
           <div>
-            <label className="block text-xs text-white/30 mb-1.5 uppercase tracking-wider">Message</label>
+            <label htmlFor="contact-message" className="block text-xs text-white/50 mb-1.5 uppercase tracking-wider">Message</label>
             <textarea
+              id="contact-message"
               required
               rows={5}
               value={form.message}
@@ -141,6 +144,11 @@ export default function Contact({ socialLinks }: ContactProps) {
           >
             {status === "sending" ? "Sending..." : status === "sent" ? "Sent!" : "Send Message"}
           </button>
+          {status === "error" && (
+            <p role="alert" className="text-center text-sm text-red-300">
+              Your message didn&apos;t send. Please try again, or reach me on LinkedIn or WhatsApp.
+            </p>
+          )}
         </motion.form>
       </div>
     </section>
