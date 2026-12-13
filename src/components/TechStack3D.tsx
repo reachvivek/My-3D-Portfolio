@@ -102,7 +102,7 @@ function TechCard({ model }: { model: TechIcon }) {
           <ambientLight intensity={0.4} color="#d4a853" />
           <directionalLight position={[5, 5, 5]} intensity={0.8} />
           <spotLight position={[10, 15, 10]} angle={0.3} penumbra={1} intensity={1.5} />
-          <Environment preset="city" />
+          <Environment files="/hdri/potsdamer_platz_1k.hdr" />
           <Suspense fallback={null}>
             <TechModel model={model} />
           </Suspense>
