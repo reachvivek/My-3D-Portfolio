@@ -101,15 +101,15 @@ export default function Projects({ projects }: ProjectsProps) {
                   <div className="px-4 py-3">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="text-sm font-semibold truncate group-hover:text-gold transition-colors">{project.title}</h3>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-white/30 shrink-0">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-white/50 shrink-0">
                         {project.category}
                       </span>
                     </div>
                     <div className="sm:hidden mt-2">
-                      <p className="text-xs text-white/40 leading-relaxed">{project.desc}</p>
+                      <p className="text-xs text-white/55 leading-relaxed">{project.desc}</p>
                       <div className="flex items-center gap-1.5 flex-wrap mt-2">
                         {project.tags.map((tag) => (
-                          <span key={tag} className="text-[9px] px-1.5 py-0.5 rounded-full bg-gold/10 text-gold/60 border border-gold/15">
+                          <span key={tag} className="text-[9px] px-1.5 py-0.5 rounded-full bg-gold/10 text-gold/80 border border-gold/15">
                             {tag}
                           </span>
                         ))}

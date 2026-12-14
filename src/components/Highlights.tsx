@@ -36,6 +36,26 @@ export default function Highlights() {
   const tweenRef = useRef<gsap.core.Tween | null>(null);
   const [cardWidth, setCardWidth] = useState(420);
   const [cardHeight, setCardHeight] = useState(480);
+  const sectionRef = useRef<HTMLElement>(null);
+  // Each LinkedIn embed spins up several WebGL contexts of its own. Mount them only
+  // when this section is about to be seen, so they don't evict the Tech Stack canvases above.
+  const [embedsOn, setEmbedsOn] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setEmbedsOn(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     setCardWidth(getCardWidth());
@@ -78,7 +98,7 @@ export default function Highlights() {
   const doubled = [...linkedInPosts, ...linkedInPosts];
 
   return (
-    <section id="highlights" className="py-24 overflow-hidden">
+    <section ref={sectionRef} id="highlights" className="py-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -114,16 +134,20 @@ export default function Highlights() {
               style={{ width: `${cardWidth}px` }}
             >
               <div className="glass rounded-xl overflow-hidden p-1 h-full">
-                <iframe
-                  src={post.src}
-                  height={cardHeight}
-                  width="100%"
-                  frameBorder="0"
-                  allowFullScreen
-                  title={post.label}
-                  className="rounded-lg w-full"
-                  loading="lazy"
-                />
+                {embedsOn ? (
+                  <iframe
+                    src={post.src}
+                    height={cardHeight}
+                    width="100%"
+                    frameBorder="0"
+                    allowFullScreen
+                    title={post.label}
+                    className="rounded-lg w-full"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="rounded-lg w-full bg-white/[0.02]" style={{ height: cardHeight }} />
+                )}
               </div>
             </div>
           ))}

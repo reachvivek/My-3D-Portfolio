@@ -1,113 +1,82 @@
 "use client";
 
-import { Suspense, useEffect, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, OrbitControls, Environment, useGLTF } from "@react-three/drei";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "motion/react";
-import * as THREE from "three";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { TechIcon } from "./TechStackCanvas";
+
+// three.js, fiber and drei are ~1.2 MB; load them only when a tech card nears the viewport.
+const TechStackCanvas = dynamic(() => import("./TechStackCanvas"), { ssr: false });
 
 gsap.registerPlugin(ScrollTrigger);
 
-type TechIcon = {
-  name: string;
-  /** A .glb in /public/models, or "java" for the coffee cup built from primitives below. */
-  modelPath: string;
-  scale: number;
-  rotation: number[];
-};
-
 const techIcons: TechIcon[] = [
   { name: "Java", modelPath: "java", scale: 0.95, rotation: [0.25, -0.5, 0] },
-  { name: ".NET / C#", modelPath: "/models/csharp.glb", scale: 1, rotation: [0, -Math.PI / 2, 0] },
+  { name: ".NET / C#", modelPath: "/models/csharp.glb", scale: 1, rotation: [0, -Math.PI / 2, 0], hide: ["Plane"] },
   { name: "Node.js", modelPath: "/models/node-transformed.glb", scale: 2.8, rotation: [0, -Math.PI / 2, 0] },
   { name: "React", modelPath: "/models/react_logo-transformed.glb", scale: 0.55, rotation: [0, 0, 0] },
-  { name: "Angular", modelPath: "/models/angular.glb", scale: 1, rotation: [0, -Math.PI / 2, 0] },
+  { name: "Angular", modelPath: "/models/angular.glb", scale: 1, rotation: [0, -Math.PI / 2, 0], hide: ["Plane"] },
   { name: "Python", modelPath: "/models/python-transformed.glb", scale: 0.45, rotation: [0, 0, 0] },
-  { name: "AWS", modelPath: "/models/aws.glb", scale: 0.55, rotation: [0, 0, 0] },
+  { name: "AWS", modelPath: "/models/aws.glb", scale: 0.55, rotation: [0, 0, 0], tint: { blue: "#ffffff" } },
   { name: "Docker", modelPath: "/models/docker.glb", scale: 5, rotation: [0, -0.3, 0] },
-  { name: "Three.js", modelPath: "/models/three.js-transformed.glb", scale: 1, rotation: [0, 0, 0] },
+  { name: "Three.js", modelPath: "/models/three.js-transformed.glb", scale: 0.032, rotation: [0, 0, 0], tint: { material_0: "#f5f5f5" }, center: true },
   { name: "Git", modelPath: "/models/git.glb", scale: 3.5, rotation: [0, 0, 0] },
 ];
 
-const JAVA_BLUE = "#5382a1";
-const JAVA_ORANGE = "#f89820";
+/**
+ * Ten cards means ten WebGL contexts. Create each one only when its card nears
+ * the viewport, and stop its render loop while it is off screen.
+ */
+function useNearViewport(ref: RefObject<HTMLElement | null>) {
+  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
 
-/** Java's coffee cup and steam, built from primitives (no .glb needed). */
-function JavaCup() {
-  const cupProfile = [
-    [0, 0], [0.85, 0], [0.95, 0.08], [1.1, 1.7], [1.0, 1.7], [0.86, 0.16], [0, 0.16],
-  ].map(([x, y]) => new THREE.Vector2(x, y));
-  const steam = (dx: number, h: number) =>
-    new THREE.CatmullRomCurve3([
-      new THREE.Vector3(dx - 0.15, 1.95, 0),
-      new THREE.Vector3(dx + 0.15, 1.95 + h * 0.33, 0),
-      new THREE.Vector3(dx - 0.15, 1.95 + h * 0.66, 0),
-      new THREE.Vector3(dx + 0.12, 1.95 + h, 0),
-    ]);
-  return (
-    <group position={[0, -1.35, 0]}>
-      <mesh>
-        <latheGeometry args={[cupProfile, 48]} />
-        <meshStandardMaterial color={JAVA_BLUE} metalness={0.3} roughness={0.35} side={THREE.DoubleSide} />
-      </mesh>
-      <mesh position={[1.12, 0.92, 0]} rotation={[0, 0, -Math.PI / 2]}>
-        <torusGeometry args={[0.42, 0.09, 16, 48, Math.PI]} />
-        <meshStandardMaterial color={JAVA_BLUE} metalness={0.3} roughness={0.35} />
-      </mesh>
-      <mesh position={[0, -0.08, 0]}>
-        <cylinderGeometry args={[1.55, 1.35, 0.12, 48]} />
-        <meshStandardMaterial color={JAVA_BLUE} metalness={0.3} roughness={0.4} />
-      </mesh>
-      <mesh>
-        <tubeGeometry args={[steam(-0.25, 1.15), 48, 0.075, 12, false]} />
-        <meshStandardMaterial color={JAVA_ORANGE} metalness={0.2} roughness={0.4} />
-      </mesh>
-      <mesh>
-        <tubeGeometry args={[steam(0.3, 0.85), 48, 0.065, 12, false]} />
-        <meshStandardMaterial color={JAVA_ORANGE} metalness={0.2} roughness={0.4} />
-      </mesh>
-    </group>
-  );
-}
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setVisible(entry.isIntersecting);
+        if (entry.isIntersecting) setMounted(true);
+      },
+      { rootMargin: "300px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
 
-function GltfModel({ path }: { path: string }) {
-  const { scene } = useGLTF(path);
-  return <primitive object={scene.clone()} />;
-}
-
-function TechModel({ model }: { model: TechIcon }) {
-  return (
-    <Float speed={4} rotationIntensity={0.5} floatIntensity={0.8}>
-      <group
-        scale={model.scale}
-        rotation={model.rotation as [number, number, number]}
-      >
-        {model.modelPath === "java" ? <JavaCup /> : <GltfModel path={model.modelPath} />}
-      </group>
-    </Float>
-  );
+  return { mounted, visible };
 }
 
 function TechCard({ model }: { model: TechIcon }) {
+  const canvasBoxRef = useRef<HTMLDivElement>(null);
+  const { mounted, visible } = useNearViewport(canvasBoxRef);
+  // Browsers cap live WebGL contexts, and third-party embeds further down the page
+  // (LinkedIn) open many. If this card's context was dropped, give it a fresh canvas
+  // when it is back on screen, at most once a second.
+  const [contextLost, setContextLost] = useState(false);
+  const [generation, setGeneration] = useState(0);
+  const lastRemount = useRef(0);
+
+  useEffect(() => {
+    if (!visible || !contextLost) return;
+    const wait = Math.max(0, 1000 - (Date.now() - lastRemount.current));
+    const timer = setTimeout(() => {
+      lastRemount.current = Date.now();
+      setContextLost(false);
+      setGeneration((g) => g + 1);
+    }, wait);
+    return () => clearTimeout(timer);
+  }, [visible, contextLost]);
+
   return (
     <div className="tech-stack-card glass rounded-xl overflow-hidden group hover:border-gold/15 transition-all">
-      <div className="h-36 sm:h-40 relative">
-        <Canvas
-          camera={{ position: [0, 0, 7], fov: 40 }}
-          gl={{ antialias: true, alpha: true }}
-          dpr={[1, 1.5]}
-        >
-          <ambientLight intensity={0.4} color="#d4a853" />
-          <directionalLight position={[5, 5, 5]} intensity={0.8} />
-          <spotLight position={[10, 15, 10]} angle={0.3} penumbra={1} intensity={1.5} />
-          <Environment files="/hdri/potsdamer_platz_1k.hdr" />
-          <Suspense fallback={null}>
-            <TechModel model={model} />
-          </Suspense>
-          <OrbitControls enableZoom={false} enablePan={false} />
-        </Canvas>
+      <div ref={canvasBoxRef} className="h-36 sm:h-40 relative">
+        {mounted && (
+          <TechStackCanvas key={generation} model={model} active={visible} onContextLost={setContextLost} />
+        )}
       </div>
       <div className="px-4 py-3 text-center">
         <p className="text-sm font-medium text-white/60 group-hover:text-white transition-colors">

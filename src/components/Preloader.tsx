@@ -44,7 +44,7 @@ export default function Preloader() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4, duration: 0.3 }}
-                className="text-2xl sm:text-3xl font-light text-white/30"
+                className="text-2xl sm:text-3xl font-light text-white/50"
               >
                 {" "}/ DEV
               </motion.span>
